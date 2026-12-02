@@ -3,3 +3,7 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+Counter-Strike-1/
+runs/
+*.pt
+
