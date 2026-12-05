@@ -11,38 +11,38 @@
 \citation{b3,b4}
 \babel@aux{spanish}{}
 \@writefile{toc}{\contentsline {section}{\numberline {I}Introducción}{1}{}\protected@file@percent }
-\citation{b9}
-\citation{b3,b4}
-\citation{b8}
 \citation{b5}
-\citation{b7}
+\citation{b3,b4}
 \citation{b6}
+\citation{b7}
+\citation{b8}
+\citation{b9}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Distribución de instancias anotadas por clase (CT y T) en las particiones de entrenamiento, validación y prueba.}}{2}{}\protected@file@percent }
 \newlabel{fig:eda}{{1}{2}{}{figure.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {II}Metodología, Diseño y Desarrollo}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Conjunto de Datos y Análisis Exploratorio}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Selección de Arquitectura y Diseño Experimental}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Protocolo de Entrenamiento y Evaluación}{2}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Comparativa de las Cinco Escalas Preentrenadas de YOLOv11 en Prueba (batch = 1, RTX 4070)}}{3}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Comparativa de las Cinco Escalas Preentrenadas de YOLOv11 en Prueba (batch = 1, RTX 4070; Métricas en \%)}}{3}{}\protected@file@percent }
 \newlabel{tab:etapa1}{{I}{3}{}{table.1}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Compromiso costo-beneficio de las cinco escalas en prueba ($\text  {batch}=1$): (a) frontera de Pareto precisión ($\text  {mAP}@50\text  {-}95$) frente a velocidad (FPS) con tamaño proporcional a los parámetros, y (b) latencia total por cuadro.}}{3}{}\protected@file@percent }
 \newlabel{fig:pareto5}{{2}{3}{}{figure.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {III}Resultados Experimentales y Análisis}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Etapa 1: Comparativa de Escalas de YOLOv11}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Etapa 2: Transfer Learning frente a Entrenamiento Desde Cero}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Etapa 2: Fine-Tuning frente a Random Initialization en YOLOv11s}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Etapa 3: Estudio de Ablación de Aumentación de Datos}{3}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Comparativa de Transfer Learning frente a Entrenamiento Desde Cero en Modelos Livianos (Prueba, batch = 1)}}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Comparativa de Fine-Tuning (COCO) frente a Random Initialization en YOLOv11s (Prueba, batch = 1; Métricas en \%)}}{4}{}\protected@file@percent }
 \newlabel{tab:etapa2}{{II}{4}{}{table.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Curvas de convergencia en validación para \texttt  {YOLOv11n} y \texttt  {YOLOv11s} con \textit  {Transfer Learning} frente a \textit  {From Scratch}: (a) $\text  {mAP}@50\text  {-}95$ con indicación de la mejor época y (b) \texttt  {val/box\_loss}.}}{4}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Curvas de convergencia en validación para \texttt  {YOLOv11s} bajo \textit  {Fine-Tuning} (COCO) frente a \textit  {Random Initialization}: (a) $\text  {mAP}@50\text  {-}95$ y (b) \texttt  {val/box\_loss}.}}{4}{}\protected@file@percent }
 \newlabel{fig:tl_curvas}{{3}{4}{}{figure.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Desempeño cuantitativo en prueba de los cuatro modelos livianos: (a) métricas de detección y clasificación, y (b) $\text  {mAP}@50\text  {-}95$, velocidad (FPS) y época óptima.}}{4}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Desempeño cuantitativo en prueba de \texttt  {YOLOv11s} bajo \textit  {Fine-Tuning} (COCO) frente a \textit  {Random Initialization}: (a) métricas de detección y clasificación, y (b) $\text  {mAP}@50\text  {-}95$ global y por clase (CT y T).}}{4}{}\protected@file@percent }
 \newlabel{fig:tl_test}{{4}{4}{}{figure.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Diagnóstico y Evidencia Cualitativa del Modelo Ganador}{4}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Estudio de Ablación de Aumentación de Datos sobre YOLOv11s en Prueba (batch = 1, RTX 4070)}}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Estudio de Ablación de Aumentación de Datos sobre YOLOv11s en Prueba (batch = 1, RTX 4070; Métricas en \%)}}{5}{}\protected@file@percent }
 \newlabel{tab:etapa3}{{III}{5}{}{table.3}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Resultados de ablación en prueba: (a) variación $\Delta \,\text  {mAP}@50\text  {-}95$ respecto al \textit  {baseline} \texttt  {YOLOv11s} y (b) desglose por clase CT frente a T.}}{5}{}\protected@file@percent }
 \newlabel{fig:aug_delta}{{5}{5}{}{figure.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Evolución en validación durante la ablación de aumentación: (a) $\text  {mAP}@50\text  {-}95$ y (b) \texttt  {val/box\_loss}.}}{5}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Evolución en validación durante la ablación de aumentación: (a) $\text  {mAP}@50\text  {-}95$ y (b) \texttt  {val/box\_loss}. Se destacan \textit  {Escala/FOV}, el \textit  {baseline} y \textit  {Geometría FPS} frente al resto de estrategias (en gris).}}{5}{}\protected@file@percent }
 \newlabel{fig:aug_curvas}{{6}{5}{}{figure.6}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Conclusiones}{5}{}\protected@file@percent }
 \bibcite{b1}{1}
@@ -54,7 +54,7 @@
 \bibcite{b7}{7}
 \bibcite{b8}{8}
 \bibcite{b9}{9}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Diagnóstico del modelo ganador \texttt  {YOLOv11s + Escala/FOV} en prueba: (a) matriz de confusión normalizada ($\text  {conf}=0.49$) y (b) curvas \textit  {Precision-Recall} y $\text  {F1}$ frente a confianza.}}{6}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Diagnóstico final y síntesis del modelo ganador \texttt  {YOLOv11s + Escala/FOV} en prueba: (a) matriz de confusión normalizada ($\text  {conf}=0.49$) y (b) evolución de $\text  {mAP}@50\text  {-}95$ y velocidad a lo largo de las etapas del estudio.}}{6}{}\protected@file@percent }
 \newlabel{fig:diag_ganador}{{7}{6}{}{figure.7}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Ejemplos cualitativos de inferencia del modelo ganador \texttt  {YOLOv11s + Escala/FOV} en el conjunto de prueba (\texttt  {CT} en azul y \texttt  {T} en rojo).}}{6}{}\protected@file@percent }
 \newlabel{fig:cualitativo}{{8}{6}{}{figure.8}{}}

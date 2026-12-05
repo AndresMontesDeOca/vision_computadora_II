@@ -21,29 +21,29 @@
 
 \title{Detección y Clasificación de Jugadores en Counter-Strike en Tiempo Real Mediante Optimización Empírica de YOLOv11}
 
-\author{\IEEEauthorblockN{1\textsuperscript{er} Nombre Apellido}
+\author{\IEEEauthorblockN{Juan Sebastián Bonals}
 \IEEEauthorblockA{\textit{Especialización en Inteligencia Artificial (CEIA)} \\
 \textit{Facultad de Ingeniería, Universidad de Buenos Aires}\\
 Buenos Aires, Argentina \\
-integrante1@fi.uba.ar}
+jsbonals@gmail.com}
 \and
-\IEEEauthorblockN{2\textsuperscript{do} Nombre Apellido}
+\IEEEauthorblockN{Jose Andres Montes de Oca}
 \IEEEauthorblockA{\textit{Especialización en Inteligencia Artificial (CEIA)} \\
 \textit{Facultad de Ingeniería, Universidad de Buenos Aires}\\
 Buenos Aires, Argentina \\
-integrante2@fi.uba.ar}
+amontesdeoca1982@gmail.com}
 \and
-\IEEEauthorblockN{3\textsuperscript{er} Nombre Apellido}
+\IEEEauthorblockN{Federico Santiago Fontanari}
 \IEEEauthorblockA{\textit{Especialización en Inteligencia Artificial (CEIA)} \\
 \textit{Facultad de Ingeniería, Universidad de Buenos Aires}\\
 Buenos Aires, Argentina \\
-integrante3@fi.uba.ar}
+federicofontanari@gmail.com}
 }
 
 \maketitle
 
 \begin{abstract}
-La detección automática de jugadores en videojuegos de disparos en primera persona (FPS) competitivos presenta desafíos exigentes debido a la variabilidad de escalas, oclusiones parciales, cambios bruscos de iluminación y la necesidad de operar por encima de los 60 cuadros por segundo (FPS). En este trabajo se presenta un estudio experimental progresivo en tres etapas para optimizar el detector YOLOv11 en la identificación y clasificación de agentes Counter-Terrorist (CT) y Terrorist (T) en escenas de Counter-Strike, utilizando un conjunto público de 3681 imágenes anotadas. En la primera etapa se comparan las cinco variantes arquitectónicas (n, s, m, l y x) bajo evaluación homogénea con lote unitario, descartando los modelos pesados por no sostener el umbral de tiempo real. En la segunda etapa se contrastan los dos candidatos livianos (YOLOv11n y YOLOv11s) entrenados mediante aprendizaje por transferencia frente a entrenamiento desde cero, demostrando que el preentrenamiento acelera la convergencia hasta casi la mitad de épocas y eleva el rendimiento de YOLOv11s a 0.5203 en mAP@50-95 y 92.6 FPS. En la tercera etapa se ejecuta un estudio de ablación controlado de siete configuraciones de aumentación de datos adaptadas al dominio FPS. Los resultados demuestran que el ajuste específico de escala y traslación (Escala/FOV) constituye la única estrategia con ganancia neta sobre el modelo base, alcanzando 0.5269 en mAP@50-95, 0.9581 en mAP@50 y 0.9417 en F1-Score sobre el conjunto de prueba, con una latencia total de 10.12 ms por cuadro (98.8 FPS) y cero sobrecosto computacional en inferencia.
+La detección automática de jugadores en videojuegos de disparos en primera persona (FPS) competitivos presenta desafíos exigentes por la variabilidad de escalas, oclusiones parciales, iluminación cambiante y la necesidad de operar en tiempo real ($\geq 60$~FPS, idealmente superando 144~FPS). Este trabajo presenta un estudio experimental en tres etapas para optimizar YOLOv11 identificando agentes Counter-Terrorist (CT) y Terrorist (T) en Counter-Strike sobre 3681 imágenes anotadas. Primero se comparan las cinco variantes (n, s, m, l y x) con lote unitario, seleccionando a YOLOv11s por su mejor compromiso entre precisión y velocidad competitiva (52.03\% en mAP@50-95 a 161.9 FPS). Luego se contrasta YOLOv11s entrenado mediante Fine-Tuning desde pesos preentrenados de COCO frente a Random Initialization, demostrando que el Fine-Tuning reduce el tiempo de entrenamiento a menos de la mitad y eleva el mAP@50-95 en +1.88 pp. Finalmente se realiza una ablación controlada de siete configuraciones de aumentación de datos adaptadas a FPS. El ajuste de escala y traslación (Escala/FOV) resulta la única estrategia con ganancia neta sobre el modelo base, alcanzando 52.69\% en mAP@50-95, 95.81\% en mAP@50 y 94.17\% en F1-Score en prueba, con 6.15 ms por cuadro (162.5 FPS) y cero sobrecosto en inferencia.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -54,19 +54,19 @@ detección de objetos, YOLOv11, aprendizaje por transferencia, aumentación de d
 
 El crecimiento sostenido de los deportes electrónicos (\textit{e-sports}) ha impulsado el desarrollo de sistemas automáticos de visión por computadora orientados a la analítica táctica, la asistencia en retransmisiones y la indexación de jugadas en títulos competitivos de disparos en primera persona (FPS, \textit{First-Person Shooter}) como \textit{Counter-Strike} \cite{b1,b2}. A diferencia de la detección de peatones en entornos urbanos convencionales, el análisis visual de partidas FPS impone restricciones simultáneas de alta exigencia: los jugadores aparecen con escalas extremadamente dispares (desde enfrentamientos cercanos hasta \textit{pixel-peeks} lejanos de pocos píxeles), sufren oclusiones frecuentes tras coberturas del mapa, atraviesan transiciones rápidas de luminosidad y granadas de humo, y requieren una latencia de procesamiento total inferior a 16.7~ms por cuadro para sostener frecuencias de tiempo real ($\geq 60$~FPS).
 
-En la literatura reciente, el problema de localizar agentes en escenas reales de \textit{Counter-Strike} ha sido abordado mediante detectores de una sola etapa de la familia YOLO (\textit{You Only Look Once}). Asmara \textit{et al.} \cite{b2} evaluaron variantes livianas de YOLO sobre captura de pantalla en tiempo real en juegos FPS incluido CS:GO, alcanzando 35~FPS en GPU con un 61\% de sensibilidad (\textit{recall}) y 98\% de precisión. Más recientemente, Zhang \cite{b1} propuso la arquitectura \textit{Saliency-Guided YOLO11} (SG-YOLO11) para \textit{Counter-Strike 2}, incorporando una rama auxiliar de saliencia visual y aumentación de datos para mitigar el desenfoque de movimiento y la confusión con el fondo, reportando 0.784 en $\text{mAP}@50$ y 0.446 en $\text{mAP}@50\text{-}95$.
+En la literatura reciente, el problema de localizar agentes en escenas reales de \textit{Counter-Strike} ha sido abordado mediante detectores de una sola etapa de la familia YOLO (\textit{You Only Look Once}). Asmara \textit{et al.} \cite{b2} evaluaron variantes livianas de YOLO sobre captura de pantalla en tiempo real en juegos FPS incluido CS:GO, alcanzando 35~FPS en GPU con un 61\% de sensibilidad (\textit{recall}) y 98\% de precisión. Más recientemente, Zhang \cite{b1} propuso la arquitectura \textit{Saliency-Guided YOLO11} (SG-YOLO11) para \textit{Counter-Strike 2}, incorporando una rama auxiliar de saliencia visual y aumentación de datos para mitigar el desenfoque de movimiento y la confusión con el fondo, reportando 78.4\% en $\text{mAP}@50$ y 44.6\% en $\text{mAP}@50\text{-}95$.
 
-Si bien estos antecedentes confirman el potencial de YOLO en entornos FPS, suele omitirse un análisis empírico sistemático que justifique conjuntamente la escala arquitectónica óptima bajo restricción estricta de latencia cuadro a cuadro ($\text{batch}=1$), el impacto real del aprendizaje por transferencia frente a la inicialización aleatoria y el efecto aislado de cada transformación de aumentación de datos sobre la precisión de localización estricta ($\text{mAP}@50\text{-}95$).
+Si bien estos antecedentes confirman el potencial de YOLO en entornos FPS, suele omitirse un análisis empírico sistemático que justifique conjuntamente la escala arquitectónica óptima bajo restricción estricta de latencia cuadro a cuadro ($\text{batch}=1$), el impacto real del aprendizaje por transferencia mediante \textit{Fine-Tuning} frente a \textit{Random Initialization} y el efecto aislado de cada transformación de aumentación de datos sobre la precisión de localización estricta ($\text{mAP}@50\text{-}95$).
 
-El objetivo de este trabajo es diseñar, validar y optimizar un detector en tiempo real basado en YOLOv11 \cite{b3,b4} capaz de distinguir jugadores \textit{Counter-Terrorist} (CT) y \textit{Terrorist} (T) en \textit{Counter-Strike}. Para ello se implementa una metodología experimental en embudo compuesta por tres etapas progresivas y reproducibles: (1) selección de escalas livianas entre las cinco variantes de YOLOv11 según el compromiso precisión-velocidad; (2) validación simétrica de \textit{Transfer Learning} frente a entrenamiento desde cero (\textit{From Scratch}) sobre los candidatos livianos; y (3) estudio de ablación controlado de aumentación de datos específica de dominio sobre la arquitectura ganadora.
+El objetivo de este trabajo es diseñar, validar y optimizar un detector en tiempo real basado en YOLOv11 \cite{b3,b4} capaz de distinguir jugadores \textit{Counter-Terrorist} (CT) y \textit{Terrorist} (T) en \textit{Counter-Strike}. Para ello se implementa una metodología experimental en embudo compuesta por tres etapas progresivas y reproducibles: (1) comparación de las cinco variantes de YOLOv11 para seleccionar la arquitectura con mejor compromiso precisión-velocidad en tiempo real (\texttt{YOLOv11s}); (2) evaluación controlada de \textit{Fine-Tuning} frente a \textit{Random Initialization} sobre \texttt{YOLOv11s}; y (3) estudio de ablación de aumentación de datos específica de dominio sobre dicha arquitectura.
 
 \section{Metodología, Diseño y Desarrollo}
 
 \subsection{Conjunto de Datos y Análisis Exploratorio}
 
-Se utilizó el conjunto de datos público de \textit{Counter-Strike} alojado en Roboflow Universe (\texttt{counter-strike-uovxc/counter-strike-h9y80}, v1) \cite{b9}, compuesto por 3681 capturas de juego anotadas con cajas delimitadoras (\textit{bounding boxes}) en formato YOLO para dos clases: \textit{Counter-Terrorist} (\texttt{ct}, clase 0) y \textit{Terrorist} (\texttt{t}, clase 1).
+Se utilizó el conjunto de datos público de \textit{Counter-Strike} alojado en Roboflow Universe (\texttt{counter-strike-uovxc/counter-strike-h9y80}, v1) \cite{b5}, compuesto por 3681 capturas de juego anotadas con cajas delimitadoras (\textit{bounding boxes}) en formato YOLO para dos clases: \textit{Counter-Terrorist} (\texttt{ct}, clase 0) y \textit{Terrorist} (\texttt{t}, clase 1).
 
-El conjunto cuenta con una partición predefinida y estratificada de 2577 imágenes de entrenamiento (3442 instancias: 1778 CT y 1664 T), 736 imágenes de validación (998 instancias: 522 CT y 476 T) y 368 imágenes de prueba independiente (479 instancias: 246 CT y 233 T), sumando 4919 instancias anotadas sin etiquetas corruptas ni imágenes vacías. La densidad promedio es de 1.34 jugadores por imagen, reflejando duelos típicos de uno o dos objetivos en pantalla. Como muestra la Fig.~\ref{fig:eda}, el balance entre clases se mantiene equilibrado en las tres particiones ($\approx 51.6\%$ CT frente a 48.4\% T), evitando sesgos hacia alguno de los dos bandos.
+El conjunto cuenta con una partición predefinida y estratificada de 2577 imágenes de entrenamiento (3442 instancias: 1778 CT y 1664 T), 736 imágenes de validación (998 instancias: 522 CT y 476 T) y 368 imágenes de prueba independiente (479 instancias: 246 CT y 233 T), sumando 4919 instancias anotadas sin etiquetas corruptas ni imágenes vacías. La densidad promedio es de 1.34 jugadores por imagen, reflejando duelos típicos de uno o dos objetivos en pantalla. Como muestra la Figura~\ref{fig:eda}, el balance entre clases se mantiene equilibrado en las tres particiones ($\approx 51.6\%$ CT frente a 48.4\% T), evitando sesgos hacia alguno de los dos bandos.
 
 \begin{figure}[t]
 \centering
@@ -82,14 +82,14 @@ Se adoptó la familia YOLOv11 de Ultralytics \cite{b3,b4}, un detector de una so
 El diseño experimental sigue tres etapas progresivas bajo condiciones controladas:
 
 \begin{enumerate}
-\item \textbf{Etapa 1 — Comparativa de Escalas:} Se entrenan las cinco variantes preentrenadas de YOLOv11 (\texttt{n}, \texttt{s}, \texttt{m}, \texttt{l} y \texttt{x}) desde 2.61~M hasta 56.88~M de parámetros, para identificar las arquitecturas capaces de superar el umbral competitivo de 60~FPS.
-\item \textbf{Etapa 2 — \textit{Transfer Learning} frente a \textit{From Scratch}:} Sobre los dos modelos livianos seleccionados (\texttt{11n} y \texttt{11s}), se evalúa simétricamente la inicialización con pesos preentrenados de COCO \cite{b8} frente al entrenamiento desde pesos aleatorios (\textit{From Scratch}, sufijo \texttt{\_B}), aislando la ganancia en convergencia y generalización.
-\item \textbf{Etapa 3 — Ablación de Aumentación de Datos:} Tomando el mejor modelo de la Etapa 2 (\texttt{YOLOv11s}) como \textit{baseline} —que por defecto emplea \textit{Mosaic} (\texttt{1.0}) \cite{b5}, \textit{fliplr} (\texttt{0.5}), escala (\texttt{0.5}), traslación (\texttt{0.1}) y ajuste HSV estándar—, se evalúan seis transformaciones individuales adaptadas a FPS y una configuración combinada:
+\item \textbf{Etapa 1 — Comparativa y Selección de Escala:} Se entrenan las cinco variantes preentrenadas de YOLOv11 (\texttt{n}, \texttt{s}, \texttt{m}, \texttt{l} y \texttt{x}) desde 2.61~M hasta 56.88~M de parámetros (6.4 a 194.8~GFLOPs), para identificar las arquitecturas capaces de operar en tiempo real competitivo ($\geq 144$~FPS) y elegir el modelo base óptimo (\texttt{YOLOv11s}).
+\item \textbf{Etapa 2 — Fine-Tuning frente a Random Initialization:} Sobre la arquitectura seleccionada (\texttt{YOLOv11s}), se contrasta el aprendizaje por transferencia mediante \textit{Fine-Tuning} desde pesos preentrenados de COCO \cite{b6} frente a \textit{Random Initialization} (pesos aleatorios, sin preentrenamiento), aislando la ganancia en convergencia, localización y generalización.
+\item \textbf{Etapa 3 — Ablación de Aumentación de Datos:} Tomando a \texttt{YOLOv11s} con \textit{Fine-Tuning} como modelo base (\textit{baseline}) —que por defecto emplea \textit{Mosaic} (\texttt{1.0}) \cite{b7}, \textit{fliplr} (\texttt{0.5}), escala (\texttt{0.5}), traslación (\texttt{0.1}) y ajuste HSV estándar—, se evalúan seis transformaciones individuales adaptadas a FPS y una configuración combinada:
 \begin{itemize}
 \item \textit{Escala/FOV} (\texttt{scale=0.75}, \texttt{translate=0.20}): amplía la variabilidad de tamaño aparente y posición periférica para cubrir duelos lejanos y asomos en bordes.
 \item \textit{Geometría FPS} (\texttt{degrees=4.0}, \texttt{shear=2.0}, \texttt{perspective=0.0003}): modela desniveles leves y resoluciones estiradas (\textit{4:3 stretched}).
-\item \textit{CutMix} (\texttt{cutmix=0.20}) \cite{b7}: superpone parches rectangulares de otra imagen ajustando proporcionalmente las cajas para simular coberturas parciales.
-\item \textit{MixUp} (\texttt{mixup=0.15}) \cite{b6}: mezcla linealmente dos cuadros con transparencia para emular velos de humo y destellos.
+\item \textit{CutMix} (\texttt{cutmix=0.20}) \cite{b8}: superpone parches rectangulares de otra imagen ajustando proporcionalmente las cajas para simular coberturas parciales.
+\item \textit{MixUp} (\texttt{mixup=0.15}) \cite{b9}: mezcla linealmente dos cuadros con transparencia para emular velos de humo y destellos.
 \item \textit{Fotometría CS} (\texttt{hsv\_h=0.008}, \texttt{hsv\_s=0.65}, \texttt{hsv\_v=0.55}, \texttt{bgr=0.0}): amplía el rango de brillo restringiendo la rotación de matiz (\textit{hue}) para preservar el color distintivo de cada bando.
 \item \textit{CloseMosaic(20)} (\texttt{close\_mosaic=20}): programa el apagado temprano del mosaico frente al valor por defecto (\texttt{10}) para refinar cajas sobre imágenes limpias.
 \item \textit{Combinado}: integra simultáneamente las estrategias individuales con ganancia positiva (\textit{Escala/FOV} + \textit{MixUp} + \textit{Fotometría CS}).
@@ -98,7 +98,7 @@ Se excluyeron \texttt{flipud} (gravedad fija en primera persona), \texttt{bgr} (
 \end{enumerate}
 
 \begin{table*}[t]
-\caption{Comparativa de las Cinco Escalas Preentrenadas de YOLOv11 en Prueba (batch = 1, RTX 4070)}
+\caption{Comparativa de las Cinco Escalas Preentrenadas de YOLOv11 en Prueba (batch = 1, RTX 4070; Métricas en \%)}
 \label{tab:etapa1}
 \centering
 \footnotesize
@@ -107,18 +107,18 @@ Se excluyeron \texttt{flipud} (gravedad fija en primera persona), \texttt{bgr} (
 \toprule
 \textbf{Modelo} & \textbf{Params (M)} & \textbf{GFLOPs} & \textbf{Peso (MB)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{mAP@50} & \textbf{mAP@50-95} & \textbf{Lat. (ms)} & \textbf{FPS} & \textbf{Mejor Ép.} & \textbf{Train (min)} \\
 \midrule
-YOLOv11n & \textbf{2.61} & \textbf{6.5} & \textbf{5.26} & 0.9295 & 0.8862 & 0.9074 & 0.9391 & 0.5045 & 11.18 & 89.4 & 81 & \textbf{27.0} \\
-\textbf{YOLOv11s} & 9.43 & 21.5 & 18.29 & 0.9357 & \textbf{0.9261} & 0.9309 & 0.9481 & \textbf{0.5203} & \textbf{10.80} & \textbf{92.6} & \textbf{67} & 32.8 \\
-YOLOv11m & 20.05 & 68.3 & 38.65 & 0.9390 & 0.9206 & 0.9297 & 0.9511 & 0.5123 & 18.62 & 53.7 & 80 & 73.5 \\
-YOLOv11l & 25.31 & 143.1 & 48.84 & 0.9520 & 0.9187 & \textbf{0.9350} & 0.9538 & 0.5176 & 24.17 & 41.4 & 91 & 102.9 \\
-YOLOv11x & 56.88 & 195.0 & 109.10 & \textbf{0.9663} & 0.9010 & 0.9325 & \textbf{0.9559} & 0.5106 & 45.13 & 22.2 & 105 & 204.2 \\
+YOLOv11n & \textbf{2.61} & \textbf{6.4} & \textbf{5.26} & 92.95 & 88.62 & 90.74 & 93.91 & 50.45 & \textbf{3.91} & \textbf{255.5} & 81 & \textbf{27.0} \\
+\textbf{YOLOv11s} & 9.43 & 21.4 & 18.29 & 93.57 & \textbf{92.61} & 93.09 & 94.81 & \textbf{52.03} & 6.18 & 161.9 & \textbf{67} & 32.8 \\
+YOLOv11m & 20.05 & 67.8 & 38.65 & 93.90 & 92.06 & 92.97 & 95.11 & 51.23 & 12.06 & 82.9 & 80 & 73.5 \\
+YOLOv11l & 25.31 & 86.8 & 48.84 & 95.20 & 91.87 & \textbf{93.50} & 95.38 & 51.76 & 14.64 & 68.3 & 91 & 102.9 \\
+YOLOv11x & 56.88 & 194.8 & 109.10 & \textbf{96.63} & 90.10 & 93.25 & \textbf{95.59} & 51.06 & 29.33 & 34.1 & 105 & 204.2 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.74\textwidth]{fig2_pareto_5_modelos.pdf}
+\includegraphics[width=0.70\textwidth]{fig2_pareto_5_modelos.pdf}
 \caption{Compromiso costo-beneficio de las cinco escalas en prueba ($\text{batch}=1$): (a) frontera de Pareto precisión ($\text{mAP}@50\text{-}95$) frente a velocidad (FPS) con tamaño proporcional a los parámetros, y (b) latencia total por cuadro.}
 \label{fig:pareto5}
 \end{figure*}
@@ -127,146 +127,144 @@ YOLOv11x & 56.88 & 195.0 & 109.10 & \textbf{0.9663} & 0.9010 & 0.9325 & \textbf{
 
 Todos los experimentos fijaron semilla global (\texttt{seed=42}), resolución de entrada $640 \times 640$, tamaño de lote de entrenamiento $\text{batch}=16$, optimizador \texttt{AdamW}, hasta 200 épocas y detención temprana (\textit{Early Stopping}, paciencia de 15 épocas sobre $\text{mAP}@50\text{-}95$ en validación).
 
-Para garantizar comparabilidad estricta entre etapas, la evaluación final sobre las 368 imágenes de prueba (\texttt{split=test}) se ejecutó de forma unificada en una GPU NVIDIA GeForce RTX 4070 Laptop (8~GB VRAM, PyTorch 2.14.1+cu126), forzando lote unitario ($\text{batch}=1$) tras 15 pasadas previas de precalentamiento (\textit{warmup}) para estabilizar las frecuencias de reloj y medir la latencia realista cuadro a cuadro (\textit{preprocesamiento + inferencia + NMS}).
+Para garantizar comparabilidad estricta entre etapas, las 368 imágenes de prueba (\texttt{split=test}) se evaluaron de forma unificada en una GPU NVIDIA GeForce RTX 4070 Laptop (8~GB VRAM, PyTorch 2.14.1+cu126, FP32) con lote unitario ($\text{batch}=1$). La latencia por cuadro suma la mediana de 200 pasadas GPU mediante \texttt{CUDA~Graph} y \texttt{CUDA~Event} tras 60 iteraciones de calentamiento —aislando el lanzamiento de núcleos de Python/WDDM— más las medianas de preprocesamiento y \textit{NMS} sobre 60 cuadros reales en memoria.
 
 \section{Resultados Experimentales y Análisis}
 
 \subsection{Etapa 1: Comparativa de Escalas de YOLOv11}
 
-La Tabla~\ref{tab:etapa1} resume las métricas de calidad, complejidad y velocidad en prueba para las cinco escalas preentrenadas. La precisión global permanece en una banda estrecha: $\text{mAP}@50$ oscila entre 0.9391 y 0.9559, mientras que $\text{mAP}@50\text{-}95$ varía entre 0.5045 (\texttt{YOLOv11n}) y 0.5203 (\texttt{YOLOv11s}). Incluso las redes más profundas (\texttt{YOLOv11l} con 0.5176 y \texttt{YOLOv11x} con 0.5106) no superan a \texttt{YOLOv11s}, evidenciando saturación de capacidad dada la escala del conjunto de entrenamiento (2577 imágenes).
+La Tabla~\ref{tab:etapa1} resume las métricas de calidad, complejidad y velocidad en prueba para las cinco escalas preentrenadas. La precisión global permanece en una banda estrecha: $\text{mAP}@50$ oscila entre 93.91\% y 95.59\%, mientras que $\text{mAP}@50\text{-}95$ varía entre 50.45\% (\texttt{YOLOv11n}) y 52.03\% (\texttt{YOLOv11s}). Incluso las redes más profundas (\texttt{YOLOv11l} con 51.76\% y \texttt{YOLOv11x} con 51.06\%) no superan a \texttt{YOLOv11s}, evidenciando saturación de capacidad dada la escala del conjunto de entrenamiento (2577 imágenes).
 
-En contraste, el costo temporal escala abruptamente con la profundidad (Fig.~\ref{fig:pareto5}). Mientras \texttt{YOLOv11n} y \texttt{YOLOv11s} operan holgadamente por encima de 60~FPS (89.4 y 92.6~FPS; 11.18 y 10.80~ms por cuadro), \texttt{YOLOv11m} desciende a 53.7~FPS (18.62~ms), \texttt{YOLOv11l} a 41.4~FPS (24.17~ms) y \texttt{YOLOv11x} a 22.2~FPS (45.13~ms). Por ello se descartan las variantes pesadas y se retienen exclusivamente los dos modelos livianos (\texttt{11n} y \texttt{11s}).
+En contraste, el costo temporal escala monotónicamente con la complejidad del modelo (Figura~\ref{fig:pareto5}). Únicamente \texttt{YOLOv11n} (3.91~ms, 255.5~FPS) y \texttt{YOLOv11s} (6.18~ms, 161.9~FPS) superan el estándar competitivo de 144~Hz con amplio margen debajo del presupuesto de 16.7~ms. En cambio, \texttt{YOLOv11m} (12.06~ms, 82.9~FPS) y \texttt{YOLOv11l} (14.64~ms, 68.3~FPS) consumen de $3.2\times$ a $4.1\times$ más GFLOPs sin mejorar el $\text{mAP}@50\text{-}95$ y dejan escaso margen para captura o renderizado del juego, mientras \texttt{YOLOv11x} cae por debajo de 60~FPS (29.33~ms, 34.1~FPS). Entre las dos opciones livianas, \texttt{YOLOv11s} supera claramente a \texttt{YOLOv11n} en calidad de detección ($+3.99$~pp en \textit{Recall}, $+2.35$~pp en $\text{F1-Score}$, $+0.90$~pp en $\text{mAP}@50$ y $+1.58$~pp en $\text{mAP}@50\text{-}95$) sosteniendo 161.9~FPS, por lo que se selecciona \texttt{YOLOv11s} para las etapas siguientes.
 
 \begin{table*}[t]
-\caption{Comparativa de Transfer Learning frente a Entrenamiento Desde Cero en Modelos Livianos (Prueba, batch = 1)}
+\caption{Comparativa de Fine-Tuning (COCO) frente a Random Initialization en YOLOv11s (Prueba, batch = 1; Métricas en \%)}
 \label{tab:etapa2}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4.0pt}
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{lcccccccccc}
 \toprule
-\textbf{Configuración} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{mAP@50} & \textbf{mAP@50-95} & \textbf{CT (50-95)} & \textbf{T (50-95)} & \textbf{FPS} & \textbf{Mejor Ép.} & \textbf{Train (min)} \\
+\textbf{Estrategia} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{mAP@50} & \textbf{mAP@50-95} & \textbf{CT (50-95)} & \textbf{T (50-95)} & \textbf{FPS} & \textbf{Mejor Ép.} & \textbf{Train (min)} \\
 \midrule
-YOLOv11n (Scratch) & 0.9269 & 0.8650 & 0.8949 & 0.9175 & 0.4929 & 0.5042 & 0.4817 & 73.0 & 145 & 56.2 \\
-YOLOv11n (Transfer) & 0.9295 & 0.8862 & 0.9074 & 0.9391 & 0.5045 & 0.5208 & 0.4882 & 89.4 & 81 & \textbf{27.0} \\
-YOLOv11s (Scratch) & 0.9267 & 0.8848 & 0.9052 & 0.9301 & 0.5015 & 0.5056 & 0.4974 & \textbf{97.1} & 95 & 68.2 \\
-\textbf{YOLOv11s (Transfer)} & \textbf{0.9357} & \textbf{0.9261} & \textbf{0.9309} & \textbf{0.9481} & \textbf{0.5203} & \textbf{0.5338} & \textbf{0.5068} & 92.6 & \textbf{67} & 32.8 \\
+\textbf{YOLOv11s (Fine-Tuning, COCO)} & \textbf{93.57} & \textbf{92.61} & \textbf{93.09} & \textbf{94.81} & \textbf{52.03} & \textbf{53.38} & \textbf{50.68} & 161.9 & \textbf{67} & \textbf{32.8} \\
+YOLOv11s (Random Initialization) & 92.67 & 88.48 & 90.52 & 93.01 & 50.15 & 50.56 & 49.74 & \textbf{171.5} & 95 & 68.2 \\
+\midrule
+\textit{Diferencia ($\Delta$, pp)} & +0.90 & +4.13 & +2.57 & +1.80 & +1.88 & +2.82 & +0.94 & --- & -28 & -35.4 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.68\textwidth]{fig3_transfer_vs_scratch_curvas.pdf}
-\caption{Curvas de convergencia en validación para \texttt{YOLOv11n} y \texttt{YOLOv11s} con \textit{Transfer Learning} frente a \textit{From Scratch}: (a) $\text{mAP}@50\text{-}95$ con indicación de la mejor época y (b) \texttt{val/box\_loss}.}
+\includegraphics[width=0.65\textwidth]{fig3_transfer_vs_scratch_curvas.pdf}
+\caption{Curvas de convergencia en validación para \texttt{YOLOv11s} bajo \textit{Fine-Tuning} (COCO) frente a \textit{Random Initialization}: (a) $\text{mAP}@50\text{-}95$ y (b) \texttt{val/box\_loss}.}
 \label{fig:tl_curvas}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.68\textwidth]{fig4_transfer_vs_scratch_test.pdf}
-\caption{Desempeño cuantitativo en prueba de los cuatro modelos livianos: (a) métricas de detección y clasificación, y (b) $\text{mAP}@50\text{-}95$, velocidad (FPS) y época óptima.}
+\includegraphics[width=0.65\textwidth]{fig4_transfer_vs_scratch_test.pdf}
+\caption{Desempeño cuantitativo en prueba de \texttt{YOLOv11s} bajo \textit{Fine-Tuning} (COCO) frente a \textit{Random Initialization}: (a) métricas de detección y clasificación, y (b) $\text{mAP}@50\text{-}95$ global y por clase (CT y T).}
 \label{fig:tl_test}
 \end{figure*}
 
-\subsection{Etapa 2: Transfer Learning frente a Entrenamiento Desde Cero}
+\subsection{Etapa 2: Fine-Tuning frente a Random Initialization en YOLOv11s}
 
-La Tabla~\ref{tab:etapa2} y las Figs.~\ref{fig:tl_curvas} y \ref{fig:tl_test} comparan los modelos livianos preentrenados frente a su entrenamiento desde inicialización aleatoria (\textit{Scratch}):
+La Tabla~\ref{tab:etapa2} y las Figuras~\ref{fig:tl_curvas} y \ref{fig:tl_test} contrastan \texttt{YOLOv11s} mediante \textit{Fine-Tuning} desde COCO frente a \textit{Random Initialization}:
 \begin{itemize}
-\item \textbf{Ganancia de desempeño:} El aprendizaje por transferencia mejora el $\text{mAP}@50\text{-}95$ en $+0.0116$ para \texttt{YOLOv11n} ($0.4929 \rightarrow 0.5045$) y en $+0.0188$ para \texttt{YOLOv11s} ($0.5015 \rightarrow 0.5203$), elevando asimismo $\text{mAP}@50$ ($+0.0216$ y $+0.0180$) y $\text{F1-Score}$ ($+0.0125$ y $+0.0257$).
-\item \textbf{Aceleración de convergencia:} Como muestra la Fig.~\ref{fig:tl_curvas}, el preentrenamiento reduce casi a la mitad las épocas y el tiempo hasta el punto óptimo: \texttt{YOLOv11n} pasa de 145 épocas (56.2~min) a 81 (27.0~min), y \texttt{YOLOv11s} de 95 épocas (68.2~min) a 67 (32.8~min), con menor \texttt{val/box\_loss} desde la primera época.
+\item \textbf{Aceleración de convergencia (Figura~\ref{fig:tl_curvas}):} Partir de representaciones preentrenadas acelera la optimización desde la primera época (mayor $\text{mAP}@50\text{-}95$ y menor \texttt{val/box\_loss}), reduciendo la mejor época de 95 a 67 ($-28$) y el tiempo en GPU de 68.2 a 32.8~min ($-51.9\%$).
+\item \textbf{Superioridad integral en detección y clasificación (Figura~\ref{fig:tl_test}):} En \textit{Test}, \texttt{YOLOv11s} con \textit{Fine-Tuning} supera a \textit{Random Initialization} en todas las métricas y en ambas clases: $+0.90$~pp en precisión, $+4.13$~pp en \textit{Recall} ($88.48\% \rightarrow 92.61\%$), $+2.57$~pp en $\text{F1-Score}$, $+1.80$~pp en $\text{mAP}@50$ y $+1.88$~pp en $\text{mAP}@50\text{-}95$ ($50.15\% \rightarrow 52.03\%$, ganando $+2.82$~pp en CT y $+0.94$~pp en T), sosteniendo velocidad equivalente ($\sim 162$--$172$~FPS) por idéntica topología en inferencia.
 \end{itemize}
 
-Entre ambos modelos preentrenados (Fig.~\ref{fig:tl_test}), \texttt{YOLOv11s} supera claramente a \texttt{YOLOv11n} en calidad de detección: $+3.99$ puntos porcentuales en \textit{Recall} ($0.9261$ vs. $0.8862$), $+0.0235$ en $\text{F1-Score}$, $+0.0090$ en $\text{mAP}@50$ y $+0.0158$ en $\text{mAP}@50\text{-}95$, sosteniendo 92.6~FPS. Se adopta por tanto \texttt{YOLOv11s (Transfer)} como base para la Etapa 3.
-
 \begin{table*}[t]
-\caption{Estudio de Ablación de Aumentación de Datos sobre YOLOv11s en Prueba (batch = 1, RTX 4070)}
+\caption{Estudio de Ablación de Aumentación de Datos sobre YOLOv11s en Prueba (batch = 1, RTX 4070; Métricas en \%)}
 \label{tab:etapa3}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{lcccccccccc}
 \toprule
-\textbf{Estrategia} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{mAP@50} & \textbf{mAP@50-95} & \textbf{$\Delta$ 50-95} & \textbf{CT (50-95)} & \textbf{T (50-95)} & \textbf{FPS} & \textbf{Mejor Ép.} \\
+\textbf{Estrategia} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{mAP@50} & \textbf{mAP@50-95} & \textbf{$\Delta$ (pp)} & \textbf{CT (50-95)} & \textbf{T (50-95)} & \textbf{FPS} & \textbf{Mejor Ép.} \\
 \midrule
-YOLOv11s (Baseline) & 0.9357 & \textbf{0.9261} & 0.9309 & 0.9481 & 0.5203 & 0.0000 & 0.5338 & 0.5068 & 92.6 & 67 \\
-\textbf{YOLOv11s + Escala/FOV} & 0.9592 & 0.9249 & \textbf{0.9417} & \textbf{0.9581} & \textbf{0.5269} & \textbf{+0.0066} & \textbf{0.5351} & \textbf{0.5188} & 98.8 & 128 \\
-YOLOv11s + MixUp (Humo/Flash) & 0.9391 & 0.9095 & 0.9240 & 0.9419 & 0.5171 & -0.0032 & 0.5227 & 0.5115 & 101.8 & 79 \\
-YOLOv11s + Fotometría CS & 0.9501 & 0.9096 & 0.9294 & 0.9493 & 0.5154 & -0.0049 & 0.5159 & 0.5149 & 102.6 & 74 \\
-YOLOv11s + CloseMosaic(20) & 0.9408 & 0.9249 & 0.9328 & 0.9452 & 0.5106 & -0.0097 & 0.5306 & 0.4907 & \textbf{103.1} & 75 \\
-YOLOv11s + CutMix (Oclusión) & 0.9484 & 0.9137 & 0.9307 & 0.9472 & 0.5093 & -0.0110 & 0.5294 & 0.4891 & 101.5 & 103 \\
-YOLOv11s + Combinado & 0.9504 & 0.9048 & 0.9270 & 0.9487 & 0.5082 & -0.0121 & 0.5190 & 0.4973 & 100.6 & 110 \\
-YOLOv11s + Geometría FPS & \textbf{0.9637} & 0.8897 & 0.9252 & 0.9516 & 0.4995 & -0.0208 & 0.5145 & 0.4845 & 97.6 & 83 \\
+YOLOv11s (Baseline) & 93.57 & \textbf{92.61} & 93.09 & 94.81 & 52.03 & 0.00 & 53.38 & 50.68 & 161.9 & 67 \\
+\textbf{YOLOv11s + Escala/FOV} & 95.92 & 92.49 & \textbf{94.17} & \textbf{95.81} & \textbf{52.69} & \textbf{+0.66} & \textbf{53.51} & \textbf{51.88} & 162.5 & 128 \\
+YOLOv11s + MixUp (Humo/Flash) & 93.91 & 90.95 & 92.40 & 94.19 & 51.71 & -0.32 & 52.27 & 51.15 & \textbf{170.6} & 79 \\
+YOLOv11s + Fotometría CS & 95.01 & 90.96 & 92.94 & 94.93 & 51.54 & -0.49 & 51.59 & 51.49 & 164.6 & 74 \\
+YOLOv11s + CloseMosaic(20) & 94.08 & 92.49 & 93.28 & 94.52 & 51.06 & -0.97 & 53.06 & 49.07 & 165.5 & 75 \\
+YOLOv11s + CutMix (Oclusión) & 94.84 & 91.37 & 93.07 & 94.72 & 50.93 & -1.10 & 52.94 & 48.91 & 166.3 & 103 \\
+YOLOv11s + Combinado & 95.04 & 90.48 & 92.70 & 94.87 & 50.82 & -1.21 & 51.90 & 49.73 & 167.2 & 110 \\
+YOLOv11s + Geometría FPS & \textbf{96.37} & 88.97 & 92.52 & 95.16 & 49.95 & -2.08 & 51.45 & 48.45 & 160.8 & 83 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.68\textwidth]{fig5_aug_ablation_delta_y_clases.pdf}
+\includegraphics[width=0.65\textwidth]{fig5_aug_ablation_delta_y_clases.pdf}
 \caption{Resultados de ablación en prueba: (a) variación $\Delta\,\text{mAP}@50\text{-}95$ respecto al \textit{baseline} \texttt{YOLOv11s} y (b) desglose por clase CT frente a T.}
 \label{fig:aug_delta}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.68\textwidth]{fig6_aug_curvas_validacion.pdf}
-\caption{Evolución en validación durante la ablación de aumentación: (a) $\text{mAP}@50\text{-}95$ y (b) \texttt{val/box\_loss}.}
+\includegraphics[width=0.65\textwidth]{fig6_aug_curvas_validacion.pdf}
+\caption{Evolución en validación durante la ablación de aumentación: (a) $\text{mAP}@50\text{-}95$ y (b) \texttt{val/box\_loss}. Se destacan \textit{Escala/FOV}, el \textit{baseline} y \textit{Geometría FPS} frente al resto de estrategias (en gris).}
 \label{fig:aug_curvas}
 \end{figure*}
 
 \subsection{Etapa 3: Estudio de Ablación de Aumentación de Datos}
 
-La Tabla~\ref{tab:etapa3} y las Figs.~\ref{fig:aug_delta} y \ref{fig:aug_curvas} resumen el impacto de cada estrategia de aumentación sobre \texttt{YOLOv11s}:
+La Tabla~\ref{tab:etapa3} y las Figuras~\ref{fig:aug_delta} y \ref{fig:aug_curvas} resumen el impacto de cada estrategia de aumentación sobre \texttt{YOLOv11s}:
 
 \begin{enumerate}
-\item \textbf{\textit{Escala/FOV} es la única estrategia con mejora integral:} Ajustar \texttt{scale=0.75} y \texttt{translate=0.20} eleva el $\text{mAP}@50\text{-}95$ de 0.5203 a 0.5269 ($\Delta = +0.0066$), lleva el $\text{mAP}@50$ a 0.9581 ($\Delta = +0.0100$), la precisión a 0.9592 y el $\text{F1-Score}$ a 0.9417 ($\Delta = +0.0108$). En particular, impulsa la clase más difícil (\texttt{t}) de 0.5068 a 0.5188 ($+0.0120$). La Fig.~\ref{fig:aug_curvas} muestra que esta regularización le permite seguir refinando pesos hasta la época 128 y alcanzar el menor \texttt{val/box\_loss} del estudio, operando a 98.8~FPS (10.12~ms) con cero costo adicional en inferencia.
-\item \textbf{Degradación por \textit{Geometría FPS}:} Rotar, cizallar y aplicar perspectiva provoca la mayor caída ($\Delta\,\text{mAP}@50\text{-}95 = -0.0208$) y baja el \textit{Recall} a 0.8897. La Fig.~\ref{fig:aug_curvas}(b) explica la causa: su \texttt{val/box\_loss} permanece elevado y oscilante (1.52--1.64), pues inscribir jugadores rotados en cajas alineadas a los ejes introduce píxeles de fondo y deteriora la precisión a IoU altos.
-\item \textbf{Inoperancia de \textit{CloseMosaic(20)} y límites de \textit{CutMix}, \textit{MixUp} y \textit{Fotometría}:} Como \texttt{close\_mosaic=20} desactiva el mosaico en la época 180 (sobre 200) y el \textit{Early Stopping} detuvo la corrida en la época 90, nunca llegó a activarse. \textit{MixUp} y \textit{Fotometría CS} mejoran levemente la clase \texttt{t} (0.5115 y 0.5149), pero reducen el \textit{Recall} global ($\sim 0.9095$), mientras \textit{CutMix} recorta en exceso objetivos ya pequeños ($\Delta = -0.0110$).
-\item \textbf{No aditividad de \textit{Combinado}:} Apilar simultáneamente \textit{Escala/FOV} + \textit{MixUp} + \textit{Fotometría CS} sobre el mosaico base genera sobre-regularización, alejando el dominio de entrenamiento del de prueba ($\Delta = -0.0121$).
+\item \textbf{\textit{Escala/FOV} es la única estrategia con mejora integral:} Ajustar \texttt{scale=0.75} y \texttt{translate=0.20} eleva el $\text{mAP}@50\text{-}95$ de 52.03\% a 52.69\% ($\Delta = +0.66$~pp), lleva el $\text{mAP}@50$ a 95.81\% ($\Delta = +1.00$~pp), la precisión a 95.92\% y el $\text{F1-Score}$ a 94.17\% ($\Delta = +1.08$~pp). En particular, impulsa la clase más difícil (\texttt{t}) de 50.68\% a 51.88\% ($+1.20$~pp). La Figura~\ref{fig:aug_curvas} muestra que esta regularización le permite seguir refinando pesos hasta la época 128 y alcanzar el menor \texttt{val/box\_loss} del estudio, operando a 162.5~FPS (6.15~ms) —al igual que las restantes variantes (\mbox{160.8--170.6~FPS})— con cero costo adicional en inferencia.
+\item \textbf{Degradación y dinámica anómala de \textit{Geometría FPS}:} Rotar, cizallar y aplicar perspectiva provoca la mayor caída ($\Delta\,\text{mAP}@50\text{-}95 = -2.08$~pp) y baja el \textit{Recall} a 88.97\%. La Figura~\ref{fig:aug_curvas} evidencia un entrenamiento claramente diferenciado del resto: su $\text{mAP}@50\text{-}95$ en validación (Figura~\ref{fig:aug_curvas}a) queda rezagado por debajo de todas las curvas con fuertes caídas periódicas, mientras su \texttt{val/box\_loss} (Figura~\ref{fig:aug_curvas}b) permanece elevado y oscilante (1.48--1.72 desde la época 20), pues inscribir jugadores rotados en cajas alineadas a los ejes introduce fondo ajeno al objetivo y degrada la precisión a IoU altos.
+\item \textbf{Inoperancia de \textit{CloseMosaic(20)} y límites de \textit{CutMix}, \textit{MixUp} y \textit{Fotometría}:} Como \texttt{close\_mosaic=20} desactiva el mosaico en la época 180 (sobre 200) y el \textit{Early Stopping} detuvo la corrida en la época 90, nunca llegó a activarse. \textit{MixUp} y \textit{Fotometría CS} mejoran levemente la clase \texttt{t} (51.15\% y 51.49\%), pero reducen el \textit{Recall} global ($\sim 90.95\%$), mientras \textit{CutMix} recorta en exceso objetivos ya pequeños ($\Delta = -1.10$~pp).
+\item \textbf{No aditividad de \textit{Combinado}:} Apilar simultáneamente \textit{Escala/FOV} + \textit{MixUp} + \textit{Fotometría CS} sobre el mosaico base genera sobre-regularización, alejando el dominio de entrenamiento del de prueba ($\Delta = -1.21$~pp).
 \end{enumerate}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.66\textwidth]{fig7_ganador_confusion_y_pr.pdf}
-\caption{Diagnóstico del modelo ganador \texttt{YOLOv11s + Escala/FOV} en prueba: (a) matriz de confusión normalizada ($\text{conf}=0.49$) y (b) curvas \textit{Precision-Recall} y $\text{F1}$ frente a confianza.}
+\includegraphics[width=0.63\textwidth]{fig7_ganador_confusion_y_pr.pdf}
+\caption{Diagnóstico final y síntesis del modelo ganador \texttt{YOLOv11s + Escala/FOV} en prueba: (a) matriz de confusión normalizada ($\text{conf}=0.49$) y (b) evolución de $\text{mAP}@50\text{-}95$ y velocidad a lo largo de las etapas del estudio.}
 \label{fig:diag_ganador}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.62\textwidth]{fig9_inferencia_cualitativa_test.pdf}
+\includegraphics[width=0.58\textwidth]{fig9_inferencia_cualitativa_test.pdf}
 \caption{Ejemplos cualitativos de inferencia del modelo ganador \texttt{YOLOv11s + Escala/FOV} en el conjunto de prueba (\texttt{CT} en azul y \texttt{T} en rojo).}
 \label{fig:cualitativo}
 \end{figure*}
 
 \subsection{Diagnóstico y Evidencia Cualitativa del Modelo Ganador}
 
-La Fig.~\ref{fig:diag_ganador} detalla el comportamiento del detector ganador \texttt{YOLOv11s + Escala/FOV}. En la curva \textit{Precision-Recall} (Fig.~\ref{fig:diag_ganador}(b)), ambas clases muestran desempeño equilibrado ($\text{AP}@50 = 0.961$ en CT y $0.955$ en T; media $0.958$), alcanzando $\text{F1}_{\max} = 0.943$ en $\text{conf}=0.49$. En dicho umbral operativo (Fig.~\ref{fig:diag_ganador}(a)), clasifica correctamente 227 de 246 instancias CT (92.3\%, sin confusiones con T y 19 omisiones al fondo) y 215 de 233 instancias T (92.3\%, 4 confusiones hacia CT y 14 omisiones), con apenas 13 falsos positivos de fondo en las 368 imágenes de prueba. La Fig.~\ref{fig:cualitativo} ilustra detecciones cualitativas exitosas sobre escenas reales del conjunto de prueba, incluyendo blancos distantes e iluminaciones contrastadas.
+Para la matriz de confusión (Figura~\ref{fig:diag_ganador}a) se fijó el umbral que maximiza $\text{F1}$ en $[0,1]$ ($\text{conf}=0.49$, $\text{F1}_{\max}=94.3\%$). Allí acierta 92.3\% en ambas clases —227/246 CT (0 confusiones con T, 19 omisiones) y 215/233 T (4 hacia CT, 14 omisiones)— con 13 falsos positivos en 368 imágenes ($\text{mAP}@50$: 96.1\% CT, 95.5\% T). La Figura~\ref{fig:diag_ganador}b resume la evolución desde \texttt{YOLOv11n} (50.45\%) y \texttt{YOLOv11s} \textit{Random Initialization} (50.15\%) hasta \textit{Fine-Tuning} (52.03\%) y el ganador (52.69\%, 162.5~FPS), ilustrado en la Figura~\ref{fig:cualitativo}.
 
 \section{Conclusiones}
 
 De la evidencia experimental obtenida en las tres etapas se desprenden seis conclusiones principales:
 
 \begin{enumerate}
-\item \textbf{Superioridad de escalas livianas en tiempo real:} Con $\text{batch}=1$, únicamente \texttt{YOLOv11n} (89.4~FPS) y \texttt{YOLOv11s} (92.6~FPS) superan los 60~FPS; las variantes mayores (\texttt{m}, \texttt{l}, \texttt{x}) caen entre 53.7 y 22.2~FPS sin superar el $\text{mAP}@50\text{-}95$ de \texttt{YOLOv11s} (0.5203).
-\item \textbf{Valor del \textit{Transfer Learning}:} La inicialización con pesos de COCO mejora el $\text{mAP}@50\text{-}95$ en $+0.0116$ (\texttt{11n}) y $+0.0188$ (\texttt{11s}) frente al entrenamiento desde cero, reduciendo aproximadamente a la mitad las épocas y el tiempo hasta la convergencia.
-\item \textbf{Elección de \texttt{YOLOv11s} sobre \texttt{YOLOv11n}:} Manteniendo velocidad en tiempo real ($\sim 93$~FPS), \texttt{YOLOv11s} supera a \texttt{11n} en $+3.99$ puntos de \textit{Recall}, $+0.0235$ de $\text{F1-Score}$ y $+0.0158$ de $\text{mAP}@50\text{-}95$.
-\item \textbf{Efectividad de \textit{Escala/FOV}:} El ajuste \texttt{scale=0.75} y \texttt{translate=0.20} fue la única aumentación que mejoró integralmente al \textit{baseline} ($\text{mAP}@50\text{-}95 = 0.5269$, $\text{mAP}@50 = 0.9581$, $\text{F1} = 0.9417$, 98.8~FPS), ganando $+0.0120$ en la clase \texttt{t} sin sobrecosto en inferencia.
-\item \textbf{Riesgo de deformaciones geométricas y sobre-regularización:} Rotar/cizallar cajas verticales (\textit{Geometría FPS}) eleva el \texttt{val/box\_loss} y cae $-0.0208$ en $\text{mAP}@50\text{-}95$, mientras que apilar aumentaciones (\textit{Combinado}) degrada el desempeño ($-0.0121$), demostrando que la ablación individual es indispensable.
+\item \textbf{Superioridad de escalas livianas en tiempo real:} Con $\text{batch}=1$, únicamente \texttt{YOLOv11n} (255.5~FPS) y \texttt{YOLOv11s} (161.9~FPS) superan el estándar competitivo de 144~Hz; las variantes mayores (\texttt{m}, \texttt{l}, \texttt{x}) caen entre 82.9 y 34.1~FPS consumiendo hasta $9.1\times$ más GFLOPs sin superar el $\text{mAP}@50\text{-}95$ de \texttt{YOLOv11s} (52.03\%).
+\item \textbf{Elección de \texttt{YOLOv11s} sobre \texttt{YOLOv11n}:} Aunque \texttt{YOLOv11n} es $1.58\times$ más veloz (255.5 vs. 161.9~FPS), \texttt{YOLOv11s} supera ampliamente la barrera de 144~FPS y logra $+3.99$~pp de \textit{Recall}, $+2.35$~pp de $\text{F1-Score}$ y $+1.58$~pp de $\text{mAP}@50\text{-}95$.
+\item \textbf{Impacto del \textit{Fine-Tuning} en \texttt{YOLOv11s}:} Partir de pesos preentrenados de COCO mejora el $\text{mAP}@50\text{-}95$ en $+1.88$~pp ($50.15\% \rightarrow 52.03\%$) y el \textit{Recall} en $+4.13$~pp frente a \textit{Random Initialization}, reduciendo un $51.9\%$ el tiempo de entrenamiento (de 68.2 a 32.8~min).
+\item \textbf{Efectividad de \textit{Escala/FOV}:} El ajuste \texttt{scale=0.75} y \texttt{translate=0.20} fue la única aumentación que mejoró integralmente al \textit{baseline} ($\text{mAP}@50\text{-}95 = 52.69\%$, $\text{mAP}@50 = 95.81\%$, $\text{F1} = 94.17\%$, 162.5~FPS / 6.15~ms), ganando $+1.20$~pp en la clase \texttt{t} sin sobrecosto en inferencia.
+\item \textbf{Riesgo de deformaciones geométricas y sobre-regularización:} Rotar/cizallar cajas verticales (\textit{Geometría FPS}) eleva el \texttt{val/box\_loss} y cae $-2.08$~pp en $\text{mAP}@50\text{-}95$, mientras que apilar aumentaciones (\textit{Combinado}) degrada el desempeño ($-1.21$~pp), demostrando que la ablación individual es indispensable.
 \item \textbf{Alta confiabilidad operativa:} En $\text{conf}=0.49$, el detector final logra un 92.3\% de acierto en ambas clases con solo cuatro confusiones inter-clase y 13 falsos positivos totales sobre 368 imágenes de prueba.
 \end{enumerate}
 
 \begin{thebibliography}{00}
-\bibitem{b1} C. Zhang, ``Saliency-Guided YOLO11 for Robust Player Detection in Counterstrike 2 Game Scenes,'' in \textit{Proc. IEEE Conf. Proceedings (PEEEC)}, Dec. 2025, pp. 78--85, doi: 10.1109/PEEEC67807.2025.00019.
+\bibitem{b1} C. Zhang, ``Saliency-Guided YOLO11 for Robust Player Detection in Counterstrike 2 Game Scenes,'' in \textit{Proc. Int. Conf. Power, Electrical Engineering, Electronics and Control (PEEEC)}, Dec. 2025, pp. 78--85, doi: 10.1109/PEEEC67807.2025.00019.
 \bibitem{b2} R. A. Asmara, M. R. S. Anugrah, D. W. Wibowo, K. Arai, M. A. Burhanuddin, A. N. Handayani, and F. A. Damayanti, ``YOLO-based object detection performance evaluation for automatic target aimbot in first-person shooter games,'' \textit{Bulletin of Electrical Engineering and Informatics}, vol. 13, no. 4, pp. 2456--2470, Aug. 2024, doi: 10.11591/eei.v13i4.6895.
-\bibitem{b3} R. Khanam and M. Hussain, ``YOLOv11: An overview of the key architectural enhancements,'' 2024, arXiv:2410.17725. [Online]. Available: \url{https://arxiv.org/abs/2410.17725}
-\bibitem{b4} G. Jocher and J. Qiu, ``Ultralytics YOLO11,'' GitHub repository, 2024. [Online]. Available: \url{https://github.com/ultralytics/ultralytics}
-\bibitem{b5} A. Bochkovskiy, C.-Y. Wang, and H.-Y. M. Liao, ``YOLOv4: Optimal speed and accuracy of object detection,'' 2020, arXiv:2004.10934. [Online]. Available: \url{https://arxiv.org/abs/2004.10934}
-\bibitem{b6} H. Zhang, M. Cisse, Y. N. Dauphin, and D. Lopez-Paz, ``mixup: Beyond empirical risk minimization,'' in \textit{Proc. Int. Conf. Learning Representations (ICLR)}, 2018. [Online]. Available: \url{https://arxiv.org/abs/1710.09412}
-\bibitem{b7} S. Yun, D. Han, S. J. Oh, S. Chun, J. Choe, and Y. Yoo, ``CutMix: Regularization strategy to train strong classifiers with localizable features,'' in \textit{Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, Oct. 2019, pp. 6023--6032.
-\bibitem{b8} T.-Y. Lin, M. Maire, S. Belongie, J. Hays, P. Perona, D. Ramanan, P. Dollár, and C. L. Zitnick, ``Microsoft COCO: Common objects in context,'' in \textit{Proc. Eur. Conf. Computer Vision (ECCV)}, 2014, pp. 740--755.
-\bibitem{b9} Roboflow Universe, ``Counter-Strike Object Detection Dataset (counter-strike-uovxc/counter-strike-h9y80, v1),'' Roboflow, 2024. [Online]. Available: \url{https://universe.roboflow.com/counter-strike-uovxc/counter-strike-h9y80/dataset/1}
+\bibitem{b3} R. Khanam and M. Hussain, ``YOLOv11: An overview of the key architectural enhancements,'' Oct. 2024, arXiv:2410.17725. [Online]. Available: \url{https://arxiv.org/abs/2410.17725}
+\bibitem{b4} G. Jocher and J. Qiu, ``Ultralytics YOLO11,'' version 11.0.0, GitHub repository, 2024. [Online]. Available: \url{https://github.com/ultralytics/ultralytics}
+\bibitem{b5} Roboflow Universe, ``Counter Strike Dataset (counter-strike-uovxc/counter-strike-h9y80, v1),'' Mar. 2024. [Online]. Available: \url{https://universe.roboflow.com/counter-strike-uovxc/counter-strike-h9y80}
+\bibitem{b6} T.-Y. Lin, M. Maire, S. Belongie, J. Hays, P. Perona, D. Ramanan, P. Dollár, and C. L. Zitnick, ``Microsoft COCO: Common objects in context,'' in \textit{Proc. Eur. Conf. Computer Vision (ECCV)}, 2014, pp. 740--755, doi: 10.1007/978-3-319-10602-1\_48.
+\bibitem{b7} A. Bochkovskiy, C.-Y. Wang, and H.-Y. M. Liao, ``YOLOv4: Optimal speed and accuracy of object detection,'' Apr. 2020, arXiv:2004.10934. [Online]. Available: \url{https://arxiv.org/abs/2004.10934}
+\bibitem{b8} S. Yun, D. Han, S. J. Oh, S. Chun, J. Choe, and Y. Yoo, ``CutMix: Regularization strategy to train strong classifiers with localizable features,'' in \textit{Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, Oct. 2019, pp. 6022--6031, doi: 10.1109/ICCV.2019.00612.
+\bibitem{b9} H. Zhang, M. Ciss\'e, Y. N. Dauphin, and D. Lopez-Paz, ``mixup: Beyond empirical risk minimization,'' in \textit{Proc. Int. Conf. Learning Representations (ICLR)}, 2018. [Online]. Available: \url{https://arxiv.org/abs/1710.09412}
 \end{thebibliography}
 
 \end{document}

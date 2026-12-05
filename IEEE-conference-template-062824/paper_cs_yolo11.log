@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.5.22)  2 DEC 2026 13:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.5.22)  3 DEC 2026 16:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -393,29 +393,28 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 g
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 43.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 43.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 46.
 
  (C:\Users\Andy\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 43.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 46.
 
 
 (C:\Users\Andy\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 61
+.
+
+(C:\Users\Andy\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 [1{C:/Users/Andy/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/And
 y/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 67
-.
-
-(C:\Users\Andy\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
-File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
-)
 Underfull \hbox (badness 10000) in paragraph at lines 67--68
 []\T1/ptm/m/n/10 Se uti-li-zó el con-jun-to de da-tos pú-bli-co de
  []
@@ -432,12 +431,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 67--68
 /m/n/10 ,
  []
 
-<figures/fig0_eda_balance_clases.pdf, id=11, 248.57053pt x 180.15807pt>
+<figures/fig0_eda_balance_clases.pdf, id=14, 248.57053pt x 180.3952pt>
 File: figures/fig0_eda_balance_clases.pdf Graphic file (type pdf)
 <use figures/fig0_eda_balance_clases.pdf>
 Package pdftex.def Info: figures/fig0_eda_balance_clases.pdf  used on input lin
 e 73.
-(pdftex.def)             Requested size: 201.60077pt x 146.11966pt.
+(pdftex.def)             Requested size: 201.60077pt x 146.312pt.
 
 Underfull \hbox (badness 10000) in paragraph at lines 89--90
 []\T1/ptm/m/it/10 Escala/FOV \T1/ptm/m/n/10 (\T1/pcr/m/n/10 scale=0.75\T1/ptm/m
@@ -449,120 +448,75 @@ Underfull \hbox (badness 10000) in paragraph at lines 89--90
 \T1/pcr/m/n/10 translate=0.20\T1/ptm/m/n/10 ): am-plía la va-ria-bi-li-dad
  []
 
-<figures/fig2_pareto_5_modelos.pdf, id=12, 511.80336pt x 208.546pt>
+<figures/fig2_pareto_5_modelos.pdf, id=15, 511.76323pt x 208.546pt>
 File: figures/fig2_pareto_5_modelos.pdf Graphic file (type pdf)
 <use figures/fig2_pareto_5_modelos.pdf>
 Package pdftex.def Info: figures/fig2_pareto_5_modelos.pdf  used on input line 
 121.
-(pdftex.def)             Requested size: 381.84283pt x 155.59448pt.
-
-Underfull \hbox (badness 5403) in paragraph at lines 130--131
-[]\T1/ptm/m/n/10 Para ga-ran-ti-zar com-pa-ra-bi-li-dad es-tric-ta en-tre eta-p
-as,
- []
-
-
-Underfull \hbox (badness 2269) in paragraph at lines 130--131
-\T1/ptm/m/n/10 la eva-lua-ción fi-nal so-bre las 368 imá-ge-nes de prue-ba
- []
-
+(pdftex.def)             Requested size: 361.19843pt x 147.19041pt.
 [2 <./figures/fig0_eda_balance_clases.pdf>]
-<figures/fig3_transfer_vs_scratch_curvas.pdf, id=27, 513.03418pt x 197.78769pt>
+<figures/fig3_transfer_vs_scratch_curvas.pdf, id=28, 512.99155pt x 197.78769pt>
 
 File: figures/fig3_transfer_vs_scratch_curvas.pdf Graphic file (type pdf)
 <use figures/fig3_transfer_vs_scratch_curvas.pdf>
 Package pdftex.def Info: figures/fig3_transfer_vs_scratch_curvas.pdf  used on i
 nput line 160.
-(pdftex.def)             Requested size: 350.87622pt x 135.26947pt.
-<figures/fig4_transfer_vs_scratch_test.pdf, id=28, 511.75499pt x 212.69386pt>
+(pdftex.def)             Requested size: 335.39685pt x 129.31798pt.
+<figures/fig4_transfer_vs_scratch_test.pdf, id=29, 513.18915pt x 212.66765pt>
 File: figures/fig4_transfer_vs_scratch_test.pdf Graphic file (type pdf)
 <use figures/fig4_transfer_vs_scratch_test.pdf>
 Package pdftex.def Info: figures/fig4_transfer_vs_scratch_test.pdf  used on inp
 ut line 167.
-(pdftex.def)             Requested size: 350.87622pt x 145.83072pt.
-
-Underfull \hbox (badness 2050) in paragraph at lines 176--177
-\T1/ptm/m/n/10 ($\OT1/cmr/m/n/10 0[]5015 \OMS/cmsy/m/n/10 ! \OT1/cmr/m/n/10 0[]
-5203$\T1/ptm/m/n/10 ), ele-van-do asi-mis-mo $[]\OT1/cmr/m/n/10 @50$
- []
-
-<figures/fig5_aug_ablation_delta_y_clases.pdf, id=29, 513.82967pt x 208.38528pt
+(pdftex.def)             Requested size: 335.39685pt x 138.98842pt.
+<figures/fig5_aug_ablation_delta_y_clases.pdf, id=30, 513.82967pt x 208.38528pt
 >
 File: figures/fig5_aug_ablation_delta_y_clases.pdf Graphic file (type pdf)
 <use figures/fig5_aug_ablation_delta_y_clases.pdf>
 Package pdftex.def Info: figures/fig5_aug_ablation_delta_y_clases.pdf  used on 
-input line 206.
-(pdftex.def)             Requested size: 350.87622pt x 142.30107pt.
-<figures/fig6_aug_curvas_validacion.pdf, id=30, 507.14343pt x 201.40117pt>
+input line 204.
+(pdftex.def)             Requested size: 335.39685pt x 136.02434pt.
+<figures/fig6_aug_curvas_validacion.pdf, id=31, 507.10078pt x 201.40117pt>
 File: figures/fig6_aug_curvas_validacion.pdf Graphic file (type pdf)
 <use figures/fig6_aug_curvas_validacion.pdf>
 Package pdftex.def Info: figures/fig6_aug_curvas_validacion.pdf  used on input 
-line 213.
-(pdftex.def)             Requested size: 350.87622pt x 139.34494pt.
-[3 <./figures/fig2_pareto_5_modelos.pdf>]
-Underfull \hbox (badness 5417) in paragraph at lines 224--225
-[]\T1/ptm/b/n/10 Degradación por \T1/ptm/b/it/10 Geo-me-tría FPS\T1/ptm/b/n/10 
-: \T1/ptm/m/n/10 Ro-tar, ci-za-
- []
-
-
-Underfull \hbox (badness 1668) in paragraph at lines 224--225
-\T1/ptm/m/n/10 llar y apli-car pers-pec-ti-va pro-vo-ca la ma-yor caí-da
- []
-
-
+line 211.
+(pdftex.def)             Requested size: 335.39685pt x 133.2079pt.
+ [3 <./figures/fig2_pareto_5_modelos.pdf>]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-<figures/fig7_ganador_confusion_y_pr.pdf, id=50, 492.64255pt x 208.56857pt>
+<figures/fig7_ganador_confusion_y_pr.pdf, id=51, 504.34332pt x 212.87267pt>
 File: figures/fig7_ganador_confusion_y_pr.pdf Graphic file (type pdf)
 <use figures/fig7_ganador_confusion_y_pr.pdf>
 Package pdftex.def Info: figures/fig7_ganador_confusion_y_pr.pdf  used on input
- line 231.
-(pdftex.def)             Requested size: 340.56189pt x 144.18616pt.
-<figures/fig9_inferencia_cualitativa_test.pdf, id=51, 490.72452pt x 318.3594pt>
+ line 229.
+(pdftex.def)             Requested size: 325.08252pt x 137.21573pt.
+<figures/fig9_inferencia_cualitativa_test.pdf, id=52, 490.72452pt x 318.3594pt>
 
 File: figures/fig9_inferencia_cualitativa_test.pdf Graphic file (type pdf)
 <use figures/fig9_inferencia_cualitativa_test.pdf>
 Package pdftex.def Info: figures/fig9_inferencia_cualitativa_test.pdf  used on 
-input line 238.
-(pdftex.def)             Requested size: 319.91748pt x 207.54808pt.
+input line 236.
+(pdftex.def)             Requested size: 299.28094pt x 194.16008pt.
  [4 <./figures/fig3_transfer_vs_scratch_curvas.pdf> <./figures/fig4_transfer_vs
 _scratch_test.pdf>]
-Underfull \hbox (badness 2635) in paragraph at lines 256--257
-[]\T1/ptm/b/n/10 Riesgo de de-for-ma-cio-nes geo-mé-tri-cas y sobre-
- []
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [5 <./figures/fig5_aug_ablation_delta_y_clases.pdf> <./figures/fig6_aug_curvas
 _validacion.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 261--262
-[]\T1/ptm/m/n/8 C. Zhang, ``Saliency-Guided YO-LO11 for Ro-bust Pla-yer
+Underfull \hbox (badness 2635) in paragraph at lines 254--255
+[]\T1/ptm/b/n/10 Riesgo de de-for-ma-cio-nes geo-mé-tri-cas y sobre-
  []
 
 
-Underfull \hbox (badness 6910) in paragraph at lines 261--262
-\T1/ptm/m/n/8 De-tec-tion in Coun-ters-tri-ke 2 Ga-me Sce-nes,'' in \T1/ptm/m/i
-t/8 Proc. IEEE
+Underfull \hbox (badness 2653) in paragraph at lines 262--263
+\T1/ptm/m/n/8 re-po-si-tory, 2024. [On-li-ne]. Avai-la-ble: $https : / / github
+ . com / ultralytics /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 261--262
-\T1/ptm/m/it/8 Conf. Pro-cee-dings (PEEEC)\T1/ptm/m/n/8 , Dec. 2025, pp. 78--85
-, doi:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 269--270
-[]\T1/ptm/m/n/8 Roboflow Uni-ver-se, ``Counter-Strike Ob-ject De-tec-tion Da-ta
--set
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 269--270
-\T1/ptm/m/n/8 (counter-strike-uovxc/counter-strike-h9y80, v1),'' Ro-bo-flow, 20
-24.
+Underfull \hbox (badness 10000) in paragraph at lines 263--264
+[]\T1/ptm/m/n/8 Roboflow Uni-ver-se, ``Coun-ter Stri-ke Da-ta-set (counter-stri
+ke-
  []
 
 
@@ -587,29 +541,31 @@ L3 programming layer <2026-03-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 6115 strings out of 467691
- 99427 string characters out of 5415471
- 542351 words of memory out of 5000000
- 35096 multiletter control sequences out of 15000+600000
- 751345 words of font info for 175 fonts, out of 8000000 for 9000
+ 6104 strings out of 467691
+ 99202 string characters out of 5415471
+ 543351 words of memory out of 5000000
+ 35082 multiletter control sequences out of 15000+600000
+ 747333 words of font info for 167 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,11n,65p,1663b,365s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,9n,65p,1413b,365s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Andy/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
 mmi10.pfb><C:/Users/Andy/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
 nts/cm/cmmi8.pfb><C:/Users/Andy/AppData/Local/Programs/MiKTeX/fonts/type1/publi
 c/amsfonts/cm/cmr10.pfb><C:/Users/Andy/AppData/Local/Programs/MiKTeX/fonts/type
 1/public/amsfonts/cm/cmr7.pfb><C:/Users/Andy/AppData/Local/Programs/MiKTeX/font
 s/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Andy/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Andy/AppData/Local/Progra
-ms/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/Andy/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/Andy/AppData/Local/Prog
-rams/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Andy/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/Andy/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Andy/AppData/Local/Progra
-ms/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on paper_cs_yolo11.pdf (6 pages, 3284359 bytes).
+X/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/Andy/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Andy/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/Andy/AppData
+/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/Andy/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/Andy/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Andy/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/Andy/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Andy/AppData
+/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on paper_cs_yolo11.pdf (6 pages, 3296387 bytes).
 PDF statistics:
- 200 PDF objects out of 1000 (max. 8388607)
+ 206 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  41 words of extra memory for PDF output out of 10000 (max. 10000000)
 

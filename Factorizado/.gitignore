@@ -1,0 +1,17 @@
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Credenciales locales
+.env
+
+# Datos descargados y artefactos temporales de corridas
+data/
+runs/
+outputs/
+
+# Conservar explícitamente el peso ganador y los CSVs de referencia del estudio
+!weights/yolo11s_escala_fov_best.pt
+!results/**
